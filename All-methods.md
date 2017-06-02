@@ -146,58 +146,44 @@
     */
     public Noty setWarningTextMaxLines(int lines){ }
 
-    // ===================== \\
-    //    Action TextView    \\
-    // ===================== \\
+    /*
+    * Sets the text of button. 
+    */
+    public Noty setActionText(String actionMessage){ }
 
-    public Noty setActionText(String actionMessage){
-        this.actionText = actionMessage;
-        tvAction.setText(actionMessage);
-        return this;
-    }
+    /*
+    * Sets the text style of button. (Italic, Bold, Normal) 
+    */
+    public Noty setActionTextStyle(TextStyle textStyle){ }
 
-    public Noty setActionTextStyle(TextStyle textStyle){
-        this.actionTextStyle = textStyle;
-        if(textStyle == TextStyle.NORMAL) this.tvAction.setTypeface(null, Typeface.NORMAL);
-        else if(textStyle == TextStyle.ITALIC) this.tvAction.setTypeface(null, Typeface.ITALIC);
-        else if(textStyle == TextStyle.BOLD_ITALIC) this.tvAction.setTypeface(null, Typeface.BOLD_ITALIC);
-        else this.tvAction.setTypeface(null, Typeface.BOLD);
-        return this;
-    }
+    /*
+    * Sets the text size of button in dp. 
+    */
+    public Noty setActionTextSizeDp(float size){ }
 
-    public Noty setActionTextSizeDp(float size){
-        this.actionTextSize = size;
-        this.tvAction.setTextSize(dpToPx(size));
-        return this;
-    }
+    /*
+    * Sets the text size of button in sp. 
+    */
+    public Noty setActionTextSizeSp(float size){ }
 
-    public Noty setActionTextSizeSp(float size){
-        this.tvAction.setTextSize(TypedValue.COMPLEX_UNIT_SP, size);
-        this.actionTextSize = this.tvAction.getTextSize();
-        return this;
-    }
+    /*
+    * Sets the text color of button. 
+    */
+    public Noty setActionTextColor(String htmlColor){ }
 
-    public Noty setActionTextColor(String htmlColor){
-        this.tvAction.setTextColor(Color.parseColor(htmlColor));
-        return this;
-    }
+    /*
+    * Sets the text font of button. 
+    */
+    public Noty setActionFont(String fontPath){ }
 
-    public Noty setActionFont(String fontPath){
-        this.actionTextFont = Typeface.createFromAsset(context.getAssets(),fontPath);
-        Typeface font = Typeface.createFromAsset(context.getAssets(),fontPath);
-        this.tvAction.setTypeface(font);
-        return this;
-    }
+    /*
+    * Sets the max lines of button. 
+    */
+    public Noty setActionMaxLines(int lines){ }
 
-    public Noty setActionMaxLines(int lines){
-        this.actionTextMaxLines = lines;
-        this.tvAction.setMaxLines(lines);
-        return this;
-    }
-
-    public Noty setActionPressedColor(String htmlColor){
-        this.actionTextPressedColor = htmlColor;
-        return this;
-    }
+    /*
+    * Sets the pressed color of button. 
+    */
+    public Noty setActionPressedColor(String htmlColor){ }
 
 ```
