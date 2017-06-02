@@ -73,84 +73,38 @@
     */
     public Noty setWarningTappedColor(String htmlColor){ }
 
-    public Noty setWarningBoxShadow(float shadowRadius, float shadowOffsetX, float shadowOffsetY, String color){
-        int radius = dpToPx(shadowRadius);
-        int x = dpToPx(shadowOffsetX);
-        int y = dpToPx(shadowOffsetY);
-        this.shadowRadius = shadowRadius;
-        this.shadowOffsetX = shadowOffsetX;
-        this.shadowOffsetY = shadowOffsetY;
-        if(color == null){
-            this.shapeDrawable.getPaint().setShadowLayer(radius, x, y, Color.parseColor(this.shadowColor));
-        }else{
-            this.shapeDrawable.getPaint().setShadowLayer(radius, x, y, Color.parseColor(color));
-            this.shadowColor = color;
-        }
-        return this;
-    }
+    /*
+    * Sets the shadow radius and offsets.  
+    */
+    public Noty setWarningBoxShadow(float shadowRadius, float shadowOffsetX, float shadowOffsetY, String color){ }
 
-    public Noty setWarningInset(float warningInsetLeft, float warningInsetUp, float warningInsetRight, float warningInsetBottom){
-        this.warningInsetUp = warningInsetUp;
-        this.warningInsetBottom = warningInsetBottom;
-        this.warningInsetLeft = warningInsetLeft;
-        this.warningInsetRight = warningInsetRight;
-        this.layerDrawable.setLayerInset(0, dpToPx(warningInsetLeft), dpToPx(warningInsetUp), dpToPx(warningInsetRight), dpToPx(warningInsetBottom));
-        return this;
-    }
+    /*
+    * Sets the insets of dialog. If insets are 0, then shadows cannot be seen. 
+    * Increasing the insets makes shadows reveal behind the dialog.   
+    */
+    public Noty setWarningInset(float warningInsetLeft, float warningInsetUp, 
+                                float warningInsetRight, float warningInsetBottom){ }
 
-    public Noty hasShadow(boolean hasShadow){
-        this.hasShadow = hasShadow;
-        if(!hasShadow){
-            this.shadowRadius = 0;
-            setWarningBoxShadow(this.shadowRadius, this.shadowOffsetX, this.shadowOffsetY, this.shadowColor);
-        }
-        return this;
-    }
+    /*
+    * Enables/disable the shadow. 
+    */
+    public Noty hasShadow(boolean hasShadow){ }
 
-    public Noty setWarningBoxPosition(WarningPos position){
-        this.rlp.addRule(getWarningPos(this.warningBoxPosition), 0);
-        this.rlp.addRule(getWarningPos(position));
-        this.rlp.addRule(RelativeLayout.CENTER_HORIZONTAL);
-        this.warningBoxPosition = position;
-        return this;
-    }
+    /*
+    * Sets the position of dialog. Position can be TOP, CENTER and BOTTOM.
+    * But the exact position can be achieved by giving margins if you want. 
+    */
+    public Noty setWarningBoxPosition(WarningPos position){ }
 
-    private int getWarningPos(WarningPos position){
-        if(position == WarningPos.TOP) return RelativeLayout.ALIGN_PARENT_TOP;
-        else if(position == WarningPos.BOTTOM) return RelativeLayout.ALIGN_PARENT_BOTTOM;
-        else if(position == WarningPos.CENTER) return RelativeLayout.CENTER_VERTICAL;
-        else return RelativeLayout.ALIGN_PARENT_TOP;
-    }
+    /*
+    * Sets the paddings of dialog. 
+    */
+    public Noty setWarningBoxPaddings(int left, int top, int right, int bottom){ }
 
-    public Noty setWarningBoxPaddings(int left, int top, int right, int bottom){
-        int l = dpToPx(left);
-        int r = dpToPx(right);
-        int u = dpToPx(top);
-        int d = dpToPx(bottom);
-        this.contentFramePaddingLeft = left;
-        this.contentFramePaddingUp = top;
-        this.contentFramePaddingRight = right;
-        this.contentFramePaddingDown = bottom;
-        this.contentFrame.setPadding(l, u, r, d);
-        return this;
-    }
-
-    public Noty setWarningBoxMargins(int left, int top, int right, int bottom){
-        int l = dpToPx(left);
-        int r = dpToPx(right);
-        int u = dpToPx(top);
-        int d = dpToPx(bottom);
-        this.warningMarginLeft = left;
-        this.warningMarginTop = top;
-        this.warningMarginRight = right;
-        this.warningMarginBottom = bottom;
-        this.rlp.setMargins(l, u, r, d);
-        return this;
-    }
-
-    // ===================== \\
-    //    Warning TextView   \\
-    // ===================== \\
+    /*
+    * Sets the margins of dialog. 
+    */
+    public Noty setWarningBoxMargins(int left, int top, int right, int bottom){ }
 
     public Noty setWarningText(String warningMessage){
         this.warningMessage = warningMessage;
