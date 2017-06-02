@@ -1,5 +1,5 @@
 * [Home](https://github.com/emre1512/Noty/wiki)
-    * All methods 
+    * [All methods](https://github.com/emre1512/Noty/wiki/All-methods) 
     * [Examples](https://github.com/emre1512/Noty/wiki/Examples)
         - [Example 1](https://github.com/emre1512/Noty/wiki/Example-1)
         - [Example 2](https://github.com/emre1512/Noty/wiki/Example-2) 
