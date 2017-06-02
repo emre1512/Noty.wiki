@@ -1,4 +1,10 @@
 ```java
+
+/*
+* rl is the layout we are working on.
+*/
+RelativeLayout rl = (RelativeLayout) findViewById(R.id.myLayout) ;
+
 Noty.init(MainActivity.this, "This app needs to be updated. Please download the latest version.", rl,
                 Noty.WarningStyle.ACTION)
                 .setActionText("OK")
