@@ -106,57 +106,45 @@
     */
     public Noty setWarningBoxMargins(int left, int top, int right, int bottom){ }
 
-    public Noty setWarningText(String warningMessage){
-        this.warningMessage = warningMessage;
-        this.tvWarning.setText(warningMessage);
-        return this;
-    }
+    /*
+    * Sets the message of dialog. 
+    */
+    public Noty setWarningText(String warningMessage){ }
 
-    public Noty setWarningTextStyle(TextStyle textStyle){
-        this.warningTextStyle = textStyle;
-        if(textStyle == TextStyle.NORMAL) this.tvWarning.setTypeface(null, Typeface.NORMAL);
-        else if(textStyle == TextStyle.ITALIC) this.tvWarning.setTypeface(null, Typeface.ITALIC);
-        else if(textStyle == TextStyle.BOLD_ITALIC) this.tvWarning.setTypeface(null, Typeface.BOLD_ITALIC);
-        else this.tvWarning.setTypeface(null, Typeface.BOLD);
-        return this;
-    }
+    /*
+    * Sets the text style of mesage. (Italic, Bold, Normal)  
+    */
+    public Noty setWarningTextStyle(TextStyle textStyle){ }
 
-    public Noty setWarningTextSizeDp(float size){
-        this.warningTextSize = size;
-        this.tvWarning.setTextSize(dpToPx(size));
-        return this;
-    }
+    /*
+    * Sets the text size of message in dp. 
+    */
+    public Noty setWarningTextSizeDp(float size){ }
 
-    public Noty setWarningTextSizeSp(float size){
-        this.tvWarning.setTextSize(TypedValue.COMPLEX_UNIT_SP, size);
-        this.warningTextSize = this.tvWarning.getTextSize();
-        return this;
-    }
+    /*
+    * Sets the text size of message in sp. 
+    */
+    public Noty setWarningTextSizeSp(float size){ }
 
-    public Noty setWarningTextAlign(int align){
-        this.warningTextAlign = align;
-        this.tvWarning.setGravity(align);
-        return this;
-    }
+    /*
+    * Sets the alignment of the message. Can be used as setWarningTextAlign(Gravity.RIGHT) etc. 
+    */
+    public Noty setWarningTextAlign(int align){ }
 
-    public Noty setWarningTextColor(String htmlColor){
-        this.warningTextColor = htmlColor;
-        this.tvWarning.setTextColor(Color.parseColor(htmlColor));
-        return this;
-    }
+    /*
+    * Sets the the text color of message. 
+    */
+    public Noty setWarningTextColor(String htmlColor){ }
 
-    public Noty setWarningTextFont(String fontPath){
-        this.warningTextFont = Typeface.createFromAsset(context.getAssets(),fontPath);
-        Typeface font = Typeface.createFromAsset(context.getAssets(),fontPath);
-        this.tvWarning.setTypeface(font);
-        return this;
-    }
+    /*
+    * Sets the font of message. 
+    */
+    public Noty setWarningTextFont(String fontPath){ }
 
-    public Noty setWarningTextMaxLines(int lines){
-        this.warningTextMaxLines = lines;
-        this.tvWarning.setMaxLines(lines);
-        return this;
-    }
+    /*
+    * Sets the max lines of message. If the height of dialog is WRAP_CONTENT, then this has no effect.
+    */
+    public Noty setWarningTextMaxLines(int lines){ }
 
     // ===================== \\
     //    Action TextView    \\
@@ -212,4 +200,4 @@
         return this;
     }
 
-```java
+```
