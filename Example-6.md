@@ -1,4 +1,10 @@
 ```java
+
+/*
+* rl is the layout we are working on.
+*/
+RelativeLayout rl = (RelativeLayout) findViewById(R.id.myLayout) ;
+
 Noty.init(MainActivity.this, "Undo this action?", rl,
                         Noty.WarningStyle.ACTION)
                         .setActionText("UNDO")
