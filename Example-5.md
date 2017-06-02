@@ -1,4 +1,10 @@
 ```java
+
+/*
+* rl is the layout we are working on.
+*/
+RelativeLayout rl = (RelativeLayout) findViewById(R.id.myLayout) ;
+
 Noty.init(MainActivity.this, "You have 1 new message!", rl,
                 Noty.WarningStyle.ACTION)
                 .setActionText("READ")
