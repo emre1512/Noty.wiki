@@ -1,9 +1,9 @@
 ```java
 
- /*
- * rl is the layout we are working on.
- */
- RelativeLayout rl = (RelativeLayout) findViewById(R.id.myLayout) ;
+/*
+* rl is the layout we are working on.
+*/
+RelativeLayout rl = (RelativeLayout) findViewById(R.id.myLayout) ;
 
 Noty.init(MainActivity.this, "Download completed.", rl,
                 Noty.WarningStyle.ACTION)
