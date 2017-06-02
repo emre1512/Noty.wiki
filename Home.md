@@ -1,2 +1,2 @@
-- [Examples](https://github.com/emre1512/Noty/wiki/Examples)
 - All Methods
+- [Examples](https://github.com/emre1512/Noty/wiki/Examples)
