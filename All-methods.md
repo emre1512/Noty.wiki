@@ -40,103 +40,38 @@
     */
     public Noty setWidth(ViewGroup.LayoutParams lp){ }
 
-    public Noty tapToDismiss(boolean tapToDismiss){
-        this.tapToDismiss = tapToDismiss;
-        return this;
-    }
+    /*
+    * Enable/disable tap to dismiss feature of dialog. (Has no effect on the button) 
+    */
+    public Noty tapToDismiss(boolean tapToDismiss){ }
 
-    public Noty setAnimation(RevealAnim reveal, DismissAnim dismiss, int revealTime, int dismissTime){
-        this.revealTime = revealTime;
-        this.dismissTime = dismissTime;
+    /*
+    * Sets the animation type and animation duration of dialog. 
+    * If NO_ANIM is used, revealTime and dismissTime won't have any effect.   
+    */
+    public Noty setAnimation(RevealAnim reveal, DismissAnim dismiss, int revealTime, int dismissTime){ }
 
-        if(reveal == RevealAnim.SLIDE_UP){
-            revealAnimation = new TranslateAnimation(0,0,this.screenHeight,0);
-        }
-        else if(reveal == RevealAnim.SLIDE_DOWN){
-            revealAnimation = new TranslateAnimation(0,0,-this.screenHeight,0);
-        }
-        else if(reveal == RevealAnim.FADE_IN){
-            revealAnimation = new AnimationUtils().loadAnimation(context, android.R.anim.fade_in);
-        }
-        else if(reveal == RevealAnim.NO_ANIM){
-            revealAnimation = new TranslateAnimation(0,0,0,0);
-            this.revealTime = 0;
-        }
-
-        if(dismiss == DismissAnim.BACK_TO_BOTTOM){
-            dismissAnimation = new TranslateAnimation(0,0,0,this.screenHeight);
-        }
-        else if(dismiss == DismissAnim.BACK_TO_TOP){
-            dismissAnimation = new TranslateAnimation(0,0,0,-this.screenHeight);
-        }
-        else if(dismiss == DismissAnim.FADE_OUT){
-            dismissAnimation = new AnimationUtils().loadAnimation(context, android.R.anim.fade_out);
-        }
-        else if(dismiss == DismissAnim.NO_ANIM){
-            dismissAnimation = new TranslateAnimation(0,0,0,0);
-            this.dismissTime = 0;
-        }
-
-        return this;
-    }
-
-    private void createShape(){
-        this.shapeDrawable = new ShapeDrawable();
-        this.layerDrawable = new LayerDrawable(new Drawable[] { shapeDrawable });
-    }
-
-    private void createWarning(String color,boolean isToggle){
-        setWarningBoxRadius(this.topLeftRadius, this.topRightRadius, this.bottomLeftRadius, this.bottomRightRadius);
-        if(isToggle){
-            toggleWarningbgColor(color);
-        }else{
-            setWarningBoxBgColor(color);
-        }
-        setWarningBoxShadow(this.shadowRadius, this.shadowOffsetX, this.shadowOffsetY, this.shadowColor);
-        shapeDrawable.getPaint().setAntiAlias(true);
-        shapeDrawable.getPaint().setStyle(Paint.Style.FILL);
-        setWarningInset(this.warningInsetLeft, this.warningInsetUp, this.warningInsetRight, this.warningInsetBottom);
-    }
-
+    /*
+    * Sets the radius of dialog's corners. 
+    */
     public Noty setWarningBoxRadius(float topLeftRadius, float topRightRadius,
-                                    float bottomLeftRadius, float bottomRightRadius){
-        int topLeft = dpToPx(topLeftRadius);
-        int topRight = dpToPx(topRightRadius);
-        int bottomLeft = dpToPx(bottomLeftRadius);
-        int bottomRight = dpToPx(bottomRightRadius);
+                                    float bottomLeftRadius, float bottomRightRadius){  }
 
-        this.topLeftRadius = topLeftRadius;
-        this.topRightRadius = topRightRadius;
-        this.bottomLeftRadius = bottomLeftRadius;
-        this.bottomRightRadius = bottomRightRadius;
+    /*
+    * Sets the shadow color of dialog. 
+    */
+    public Noty setShadowColor(String htmlColor){ }
 
-        this.shapeDrawable.setShape(new RoundRectShape(new float[] {topLeft, topLeft, topRight, topRight,
-                bottomLeft, bottomLeft, bottomRight, bottomRight }, null, null));
+    /*
+    * Sets the background color of dialog. 
+    */
+    public Noty setWarningBoxBgColor(String htmlColor){ }
 
-        return this;
-    }
-
-    public Noty setShadowColor(String htmlColor){
-        this.shadowColor = htmlColor;
-        this.shapeDrawable.getPaint().setShadowLayer(this.shadowRadius, this.shadowOffsetX, this.shadowOffsetY, Color.parseColor(htmlColor));
-        return this;
-    }
-
-    public Noty setWarningBoxBgColor(String htmlColor){
-        //this.tappedColor = htmlColor;
-        this.warningBoxBgColor = htmlColor;
-        this.shapeDrawable.getPaint().setColor(Color.parseColor(htmlColor));
-        return this;
-    }
-
-    private void toggleWarningbgColor(String htmlColor){
-        this.shapeDrawable.getPaint().setColor(Color.parseColor(htmlColor));
-    }
-
-    public Noty setWarningTappedColor(String htmlColor){
-        this.tappedColor = htmlColor;
-        return this;
-    }
+    /*
+    * Sets the color of dialog when tapped. Disabeling tapToDismiss has no effect on this.
+    * If you don't want to change color when tapped, then give this color same with the background color.
+    */
+    public Noty setWarningTappedColor(String htmlColor){ }
 
     public Noty setWarningBoxShadow(float shadowRadius, float shadowOffsetX, float shadowOffsetY, String color){
         int radius = dpToPx(shadowRadius);
